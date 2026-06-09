@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI Tools</title>
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #e0e7ff;
+    --secondary: #10b981;
+    --bg: #0f0f1a;
+    --bg2: #1a1a2e;
+    --bg3: #16213e;
+    --card: #1e1e35;
+    --card2: #252540;
+    --text: #f1f5f9;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --border: rgba(99,102,241,0.2);
+    --border2: rgba(99,102,241,0.4);
+    --glow: 0 0 20px rgba(99,102,241,0.3);
+    --radius: 12px;
+    --radius2: 8px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  
+  /* NAV */
+  nav { background: rgba(15,15,26,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-size: 1.2rem; font-weight: 700; background: linear-gradient(135deg, #6366f1, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; gap: 8px; }
+  .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #6366f1, #10b981); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; -webkit-text-fill-color: white; }
+  nav .nav-links { display: flex; gap: 4px; }
+  nav .nav-links button { background: none; border: none; color: var(--text2); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+  nav .nav-links button:hover, nav .nav-links button.active { background: var(--primary-light); color: var(--primary-dark); -webkit-text-fill-color: var(--primary-dark); }
+
+  /* HERO */
+  .hero { text-align: center; padding: 5rem 2rem 3rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border2); border-radius: 20px; padding: 6px 16px; font-size: 0.8rem; color: var(--primary); margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { background: linear-gradient(135deg, #6366f1 0%, #10b981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: 1.1rem; color: var(--text2); max-width: 550px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-stats { display: flex; gap: 3rem; justify-content: center; margin-top: 2.5rem; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+  .stat-label { font-size: 0.8rem; color: var(--text3); margin-top: 2px; }
+
+  /* SEARCH */
+  .search-bar { max-width: 500px; margin: 0 auto 3rem; position: relative; }
+  .search-bar input { width: 100%; padding: 14px 20px 14px 48px; background: var(--card); border: 1px solid var(--border); border-radius: 50px; color: var(--text); font-size: 0.95rem; outline: none; transition: border 0.2s; }
+  .search-bar input:focus { border-color: var(--primary); box-shadow: var(--glow); }
+  .search-bar input::placeholder { color: var(--text3); }
+  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 1.1rem; }
+
+  /* CATEGORIES */
+  .categories { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 0 2rem 1.5rem; }
+  .cat-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text2); cursor: pointer; font-size: 0.82rem; transition: all 0.2s; white-space: nowrap; }
+  .cat-btn:hover, .cat-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+  /* TOOLS GRID */
+  .tools-section { padding: 0 2rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .section-title { font-size: 1.1rem; font-weight: 600; color: var(--text2); }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; }
+  .tool-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(99,102,241,0.05), transparent); opacity: 0; transition: opacity 0.25s; }
+  .tool-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: var(--glow); }
+  .tool-card:hover::before { opacity: 1; }
+  .tool-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .tool-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .tool-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 3px; }
+  .tool-cat { font-size: 0.72rem; color: var(--primary); background: rgba(99,102,241,0.12); padding: 2px 8px; border-radius: 4px; display: inline-block; }
+  .tool-desc { font-size: 0.82rem; color: var(--text2); line-height: 1.5; margin-bottom: 12px; }
+  .tool-footer { display: flex; align-items: center; justify-content: space-between; }
+  .tag-free { font-size: 0.7rem; background: rgba(16,185,129,0.12); color: #10b981; padding: 2px 8px; border-radius: 4px; }
+  .use-btn { font-size: 0.78rem; background: var(--primary); color: white; border: none; padding: 5px 14px; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+  .use-btn:hover { background: var(--primary-dark); }
+
+  /* MODAL / TOOL PAGE */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .modal { background: var(--bg2); border: 1px solid var(--border2); border-radius: 16px; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; }
+  .modal-head { padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; position: sticky; top: 0; background: var(--bg2); z-index: 1; }
+  .modal-head .tool-icon { width: 50px; height: 50px; font-size: 1.5rem; }
+  .modal-head h2 { font-size: 1.2rem; font-weight: 700; }
+  .modal-head p { font-size: 0.82rem; color: var(--text2); margin-top: 2px; }
+  .modal-close { margin-left: auto; background: var(--card2); border: none; color: var(--text2); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+  .modal-close:hover { background: rgba(239,68,68,0.2); color: #ef4444; }
+  .modal-body { padding: 1.5rem; }
+  
+  /* TOOL UI */
+  label { display: block; font-size: 0.83rem; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
+  textarea, input[type="text"], select { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius2); color: var(--text); padding: 10px 14px; font-size: 0.88rem; font-family: var(--font); outline: none; transition: border 0.2s; resize: vertical; }
+  textarea:focus, input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  select option { background: var(--card); }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; padding: 11px 24px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-secondary { background: var(--card2); color: var(--text); border: 1px solid var(--border); padding: 9px 18px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius2); padding: 1rem 1.25rem; margin-top: 1rem; min-height: 80px; font-size: 0.88rem; line-height: 1.7; color: var(--text); white-space: pre-wrap; position: relative; }
+  .result-box .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--card2); border: 1px solid var(--border); color: var(--text2); padding: 3px 10px; border-radius: 5px; cursor: pointer; font-size: 0.75rem; }
+  .result-box .copy-btn:hover { color: var(--primary); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { margin-bottom: 14px; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-dots::after { content: ''; animation: dots 1.2s infinite; }
+  @keyframes dots { 0%,20%{content:'.'} 40%{content:'..'} 60%,100%{content:'...'} }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; }
+  .badge-info { background: rgba(99,102,241,0.12); color: #818cf8; }
+  .badge-success { background: rgba(16,185,129,0.12); color: #10b981; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .option-chip { padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--text2); cursor: pointer; font-size: 0.8rem; text-align: center; transition: all 0.18s; }
+  .option-chip:hover, .option-chip.selected { background: rgba(99,102,241,0.15); border-color: var(--primary); color: var(--primary); }
+  .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+  .tab-row { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+  .tab { padding: 8px 16px; border: none; background: none; color: var(--text2); cursor: pointer; font-size: 0.85rem; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .char-count { font-size: 0.75rem; color: var(--text3); text-align: right; margin-top: 4px; }
+  .history-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 0.82rem; cursor: pointer; transition: border-color 0.2s; }
+  .history-item:hover { border-color: var(--primary); }
+  .history-item .hi-time { font-size: 0.72rem; color: var(--text3); margin-top: 4px; }
+  .alert { padding: 10px 14px; border-radius: 8px; font-size: 0.83rem; margin-bottom: 12px; }
+  .alert-info { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.25); color: #a5b4fc; }
+  .alert-success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); color: #6ee7b7; }
+  .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .slider-row label { min-width: 120px; margin: 0; }
+  input[type=range] { flex: 1; accent-color: var(--primary); }
+  .slider-val { min-width: 40px; text-align: right; font-size: 0.85rem; color: var(--primary); font-weight: 600; }
+  .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  .word-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; font-size: 0.82rem; transition: all 0.2s; cursor: default; }
+  .word-card:hover { border-color: var(--primary); color: var(--primary); }
+  .rating-row { display: flex; gap: 4px; font-size: 1.4rem; cursor: pointer; margin-bottom: 14px; }
+  .star { color: var(--text3); transition: color 0.15s; }
+  .star.lit { color: #f59e0b; }
+  .progress-bar { background: var(--card); border-radius: 20px; overflow: hidden; height: 8px; margin: 4px 0 12px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 20px; transition: width 0.4s; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:600px){ .form-row, .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } .modal { max-height: 95vh; } }
+  
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.8rem; margin-top: 2rem; }
+  footer a { color: var(--primary); text-decoration: none; }
+  
+  /* TOAST */
+  .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--card2); border: 1px solid var(--border2); padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; z-index: 999; animation: fadeIn 0.3s; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    Free AI Tools
+  </div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home')">Home</button>
+    <button onclick="showPage('about')">About</button>
+  </div>
+</nav>
+
+<div id="page-home">
+  <div class="hero">
+    <div class="hero-badge">✦ 100% Free · Used Unlimited All Tools</div>
+    <h1>Powerful <span>AI Tools</span><br>For Everyone</h1>
+    <p>20+ professional AI tools — writing, code, images, translation, SEO, and more. All free, all instant.</p>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search tools..." id="globalSearch" oninput="filterTools(this.value)">
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">AI Tools</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Forever</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Subscriptions</div></div>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:0 2rem 1rem;">
+    <div class="categories" id="catRow"></div>
+  </div>
+
+  <div class="tools-section">
+    <div class="section-header">
+      <span class="section-title" id="sectionTitle">All Tools</span>
+      <span class="badge badge-info" id="toolCount"></span>
+    </div>
+    <div class="tools-grid" id="toolsGrid"></div>
+  </div>
+</div>
+
+<div id="page-about" style="display:none;max-width:700px;margin:4rem auto;padding:0 2rem;">
+  <h1 style="font-size:2rem;font-weight:800;margin-bottom:1rem;">About <span style="background:linear-gradient(135deg,#6366f1,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Free AI Tools</span></h1>
+  <p style="color:var(--text2);line-height:1.8;margin-bottom:1rem;">Free AI Tools is a platform providing 20+ powerful AI-powered tools with zero cost, no signup, and no API keys required. Our tools cover writing, coding, SEO, translation, creativity, and more.</p>
+  <p style="color:var(--text2);line-height:1.8;margin-bottom:1rem;">Powered by Claude AI, every tool delivers professional-grade results instantly in your browser.</p>
+  <button class="btn-primary" onclick="showPage('home')">← Back to Tools</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="toolModal" style="display:none;" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="tool-icon" id="mIcon"></div>
+      <div><h2 id="mTitle"></h2><p id="mDesc"></p></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<footer>
+  <p>✦ Free AI Tools — Powered by Claude AI &nbsp;·&nbsp; <a href="#">Privacy</a> &nbsp;·&nbsp; 100% Free, No Subscription</p>
+</footer>
+
+<script>
+const TOOLS = [
+  { id:'writer', name:'AI Writer', icon:'✍️', color:'#6366f1', cat:'Writing', desc:'Generate articles, blogs, emails and any content with AI.', tags:['writing','content','blog','article'] },
+  { id:'summarizer', name:'Text Summarizer', icon:'📝', color:'#8b5cf6', cat:'Writing', desc:'Summarize long texts, articles or documents in seconds.', tags:['summarize','shorten','tldr'] },
+  { id:'paraphrase', name:'Paraphraser', icon:'🔄', color:'#a855f7', cat:'Writing', desc:'Rewrite text in different tones and styles.', tags:['rewrite','rephrase','paraphrase'] },
+  { id:'grammar', name:'Grammar Checker', icon:'✅', color:'#10b981', cat:'Writing', desc:'Fix grammar, spelling and style errors instantly.', tags:['grammar','spelling','proofread'] },
+  { id:'translator', name:'AI Translator', icon:'🌍', color:'#14b8a6', cat:'Language', desc:'Translate text to 50+ languages with natural accuracy.', tags:['translate','language','multilingual'] },
+  { id:'codegen', name:'Code Generator', icon:'💻', color:'#3b82f6', cat:'Code', desc:'Generate, explain and debug code in any language.', tags:['code','programming','developer','debug'] },
+  { id:'codeexplain', name:'Code Explainer', icon:'🔍', color:'#2563eb', cat:'Code', desc:'Understand any code snippet with clear explanations.', tags:['code','explain','comment'] },
+  { id:'seo', name:'SEO Content', icon:'📈', color:'#f59e0b', cat:'SEO', desc:'Generate SEO-optimized titles, meta descriptions and keywords.', tags:['seo','meta','keywords','search'] },
+  { id:'chatbot', name:'AI Chatbot', icon:'🤖', color:'#ec4899', cat:'Chat', desc:'Chat with an intelligent AI assistant for any question.', tags:['chat','assistant','qa','help'] },
+  { id:'emailwriter', name:'Email Writer', icon:'📧', color:'#ef4444', cat:'Writing', desc:'Write professional emails for any situation.', tags:['email','professional','business'] },
+  { id:'coverlett', name:'Cover Letter', icon:'📄', color:'#f97316', cat:'Career', desc:'Generate compelling cover letters for job applications.', tags:['cover letter','resume','job','career'] },
+  { id:'resume', name:'Resume Bullet Builder', icon:'🗂️', color:'#84cc16', cat:'Career', desc:'Create strong resume bullet points that get noticed.', tags:['resume','cv','job','bullet points'] },
+  { id:'poem', name:'Poem Generator', icon:'🎭', color:'#d946ef', cat:'Creative', desc:'Create beautiful poems in any style or theme.', tags:['poem','poetry','creative','rhyme'] },
+  { id:'story', name:'Story Generator', icon:'📖', color:'#c026d3', cat:'Creative', desc:'Generate creative short stories from any prompt.', tags:['story','fiction','creative writing'] },
+  { id:'sloganmaker', name:'Slogan Maker', icon:'💡', color:'#0ea5e9', cat:'Marketing', desc:'Create catchy slogans and taglines for brands.', tags:['slogan','tagline','brand','marketing'] },
+  { id:'adcopy', name:'Ad Copy Writer', icon:'📣', color:'#f97316', cat:'Marketing', desc:'Write persuasive ads for Facebook, Google, Instagram.', tags:['ad','advertising','marketing','copy'] },
+  { id:'productdesc', name:'Product Description', icon:'🛍️', color:'#06b6d4', cat:'Marketing', desc:'Write compelling product descriptions that convert.', tags:['product','ecommerce','description','shop'] },
+  { id:'explain', name:'Concept Explainer', icon:'🧠', color:'#7c3aed', cat:'Education', desc:'Explain any complex concept in simple terms.', tags:['explain','learn','education','concept'] },
+  { id:'quiz', name:'Quiz Generator', icon:'❓', color:'#059669', cat:'Education', desc:'Generate quizzes and questions on any topic.', tags:['quiz','questions','test','education'] },
+  { id:'hashtag', name:'Hashtag Generator', icon:'#️⃣', color:'#db2777', cat:'Social', desc:'Generate trending hashtags for social media posts.', tags:['hashtag','instagram','social','twitter'] },
+  { id:'captions', name:'Caption Writer', icon:'🖼️', color:'#7c3aed', cat:'Social', desc:'Write engaging captions for social media images.', tags:['caption','instagram','social','post'] },
+  { id:'bio', name:'Bio Generator', icon:'👤', color:'#0284c7', cat:'Social', desc:'Create professional bios for social media profiles.', tags:['bio','profile','linkedin','about'] },
+];
+
+const CATS = ['All', ...new Set(TOOLS.map(t=>t.cat))];
+let activeCat = 'All';
+
+function renderCats() {
+  const row = document.getElementById('catRow');
+  row.innerHTML = CATS.map(c => `<button class="cat-btn${c===activeCat?' active':''}" onclick="selectCat('${c}')">${c}</button>`).join('');
+}
+
+function selectCat(cat) {
+  activeCat = cat;
+  renderCats();
+  document.getElementById('globalSearch').value = '';
+  renderTools(cat==='All' ? TOOLS : TOOLS.filter(t=>t.cat===cat));
+  document.getElementById('sectionTitle').textContent = cat==='All' ? 'All Tools' : cat+' Tools';
+}
+
+function filterTools(q) {
+  q = q.toLowerCase();
+  const filtered = TOOLS.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some(tg=>tg.includes(q)));
+  renderTools(filtered);
+  activeCat = 'All';
+  renderCats();
+  document.getElementById('sectionTitle').textContent = q ? `Results for "${q}"` : 'All Tools';
+}
+
+function renderTools(list) {
+  document.getElementById('toolCount').textContent = list.length+' tools';
+  document.getElementById('toolsGrid').innerHTML = list.map(t => `
+    <div class="tool-card" onclick="openTool('${t.id}')">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:${t.color}22;">${t.icon}</div>
+        <div><div class="tool-name">${t.name}</div><span class="tool-cat">${t.cat}</span></div>
+      </div>
+      <div class="tool-desc">${t.desc}</div>
+      <div class="tool-footer">
+        <span class="tag-free">✓ Free</span>
+        <button class="use-btn">Use Tool →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showPage(p) {
+  document.getElementById('page-home').style.display = p==='home'?'block':'none';
+  document.getElementById('page-about').style.display = p==='about'?'block':'none';
+  document.querySelectorAll('.nav-links button').forEach((b,i)=>b.classList.toggle('active', (p==='home'&&i===0)||(p==='about'&&i===1)));
+}
+
+function openTool(id) {
+  const t = TOOLS.find(x=>x.id===id);
+  document.getElementById('mIcon').textContent = t.icon;
+  document.getElementById('mIcon').style.background = t.color+'22';
+  document.getElementById('mTitle').textContent = t.name;
+  document.getElementById('mDesc').textContent = t.desc;
+  document.getElementById('mBody').innerHTML = buildUI(id, t);
+  document.getElementById('toolModal').style.display = 'flex';
+}
+
+function closeModal() { document.getElementById('toolModal').style.display='none'; }
+
+async function callClaude(prompt, systemPrompt='You are a helpful AI assistant. Respond clearly and professionally.') {
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system: systemPrompt,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const d = await r.json();
+  if(d.error) throw new Error(d.error.message);
+  return d.content[0].text;
+}
+
+async function runTool(btn, id) {
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Generating...';
+  const res = document.getElementById('result-'+id);
+  res.innerHTML = '<span style="color:var(--text3)">✦ AI is thinking<span class="loading-dots"></span></span>';
+  try {
+    const text = await doTool(id);
+    res.innerHTML = `<button class="copy-btn" onclick="copyText('${id}')">Copy</button>${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}`;
+    saveHistory(id, text.slice(0,100)+'...');
+  } catch(e) {
+    res.innerHTML = '<span style="color:#ef4444">⚠ Error: '+e.message+'</span>';
+  }
+  btn.disabled=false; btn.innerHTML=getBtnLabel(id);
+}
+
+function getBtnLabel(id){ return '✦ Generate'; }
+
+async function doTool(id) {
+  const g = (s) => { const el=document.getElementById(s); return el?el.value:''; };
+  switch(id) {
+    case 'writer': return callClaude(`Write a ${g('wt-type')} about: "${g('wt-topic')}". Tone: ${g('wt-tone')}. Length: ${g('wt-length')}.`, 'You are an expert content writer. Write high-quality, engaging content.');
+    case 'summarizer': return callClaude(`Summarize the following text in ${g('sum-level')} detail:\n\n${g('sum-text')}`, 'You are a professional summarizer. Create clear, accurate summaries.');
+    case 'paraphrase': return callClaude(`Rewrite this text in a ${g('par-tone')} tone:\n\n${g('par-text')}`, 'You are a writing assistant. Paraphrase text naturally and clearly.');
+    case 'grammar': return callClaude(`Check and correct all grammar, spelling, and style issues in this text. Show corrected version and list changes:\n\n${g('gram-text')}`, 'You are a grammar expert editor.');
+    case 'translator': return callClaude(`Translate the following text to ${g('tr-lang')}:\n\n${g('tr-text')}`, 'You are an expert translator. Provide accurate, natural translations.');
+    case 'codegen': return callClaude(`Write ${g('cd-lang')} code for: ${g('cd-task')}. Include comments explaining the code.`, 'You are an expert software developer. Write clean, commented code.');
+    case 'codeexplain': return callClaude(`Explain this code step by step, what it does and how:\n\n\`\`\`\n${g('ce-code')}\n\`\`\``, 'You are a code teacher. Explain code clearly for developers.');
+    case 'seo': return callClaude(`Create SEO content for topic: "${g('seo-topic')}". Include: 5 title options, meta description (160 chars), 10 focus keywords, content outline.`, 'You are an SEO expert. Create highly optimized content.');
+    case 'chatbot': {
+      const userMsg = g('chat-input');
+      if(!userMsg) return 'Please type a message first.';
+      addChatMsg('user', userMsg);
+      document.getElementById('chat-input').value='';
+      const history = getChatHistory();
+      const resp = await callClaude(userMsg + '\n\nConversation history:\n' + history, 'You are a helpful, friendly AI assistant. Give clear and useful answers.');
+      addChatMsg('ai', resp);
+      return null;
+    }
+    case 'emailwriter': return callClaude(`Write a professional ${g('em-type')} email. Purpose: ${g('em-purpose')}. Tone: ${g('em-tone')}. Include subject line.`, 'You are a professional business communication expert.');
+    case 'coverlett': return callClaude(`Write a compelling cover letter for a ${g('cl-role')} position at ${g('cl-company')}. Skills: ${g('cl-skills')}. Experience: ${g('cl-exp')}.`, 'You are a career coach and professional writer.');
+    case 'resume': return callClaude(`Create 6 strong resume bullet points for a ${g('rb-role')} with ${g('rb-years')} years experience. Key achievements: ${g('rb-achievements')}`, 'You are a professional resume writer. Create impactful, quantifiable bullet points.');
+    case 'poem': return callClaude(`Write a ${g('po-type')} poem about: "${g('po-topic')}". Style: ${g('po-style')}.`, 'You are a talented poet. Create beautiful, meaningful poems.');
+    case 'story': return callClaude(`Write a short ${g('st-genre')} story about: "${g('st-prompt')}". Length: ${g('st-length')}.`, 'You are a creative fiction writer. Write engaging, vivid stories.');
+    case 'sloganmaker': return callClaude(`Create 8 catchy slogans/taglines for: "${g('sl-brand')}". Industry: ${g('sl-industry')}. Audience: ${g('sl-audience')}`, 'You are a creative marketing copywriter specializing in slogans and taglines.');
+    case 'adcopy': return callClaude(`Write ${g('ad-platform')} ad copy for: "${g('ad-product')}". Target: ${g('ad-audience')}. Goal: ${g('ad-goal')}. Include headline, body, CTA.`, 'You are an expert advertising copywriter.');
+    case 'productdesc': return callClaude(`Write a compelling product description for: "${g('pd-product')}". Features: ${g('pd-features')}. Target customer: ${g('pd-target')}.`, 'You are an ecommerce conversion copywriting expert.');
+    case 'explain': return callClaude(`Explain "${g('ex-concept')}" in simple terms. Audience level: ${g('ex-level')}. Use examples and analogies.`, 'You are an expert educator. Explain complex topics simply.');
+    case 'quiz': return callClaude(`Generate a ${g('qz-count')}-question ${g('qz-type')} quiz about: "${g('qz-topic')}". Include answers.`, 'You are a professional educator and quiz creator.');
+    case 'hashtag': return callClaude(`Generate 30 trending hashtags for a ${g('ht-niche')} post about: "${g('ht-topic')}". Mix popular and niche tags.`, 'You are a social media expert.');
+    case 'captions': return callClaude(`Write 5 engaging social media captions for a ${g('cap-platform')} post about: "${g('cap-topic')}". Tone: ${g('cap-tone')}.`, 'You are a social media content creator.');
+    case 'bio': return callClaude(`Write a ${g('bio-len')} professional bio for: ${g('bio-name')}, ${g('bio-role')} at ${g('bio-company')}. Key highlights: ${g('bio-highlights')}`, 'You are a professional bio writer.');
+    default: return 'Tool not configured.';
+  }
+}
+
+function buildUI(id, t) {
+  const html = {
+    writer: `
+      <div class="form-group"><label>Content Type</label>
+      <div class="options-grid"><div class="option-chip selected" onclick="selectOpt(this,'wt-type','Blog Post')">Blog Post</div><div class="option-chip" onclick="selectOpt(this,'wt-type','Article')">Article</div><div class="option-chip" onclick="selectOpt(this,'wt-type','Essay')">Essay</div><div class="option-chip" onclick="selectOpt(this,'wt-type','Social Post')">Social Post</div><div class="option-chip" onclick="selectOpt(this,'wt-type','Newsletter')">Newsletter</div><div class="option-chip" onclick="selectOpt(this,'wt-type','Report')">Report</div></div>
+      <input type="hidden" id="wt-type" value="Blog Post"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Tone</label><select id="wt-tone"><option>Professional</option><option>Casual</option><option>Friendly</option><option>Persuasive</option><option>Informative</option><option>Formal</option></select></div>
+        <div class="form-group"><label>Length</label><select id="wt-length"><option>Short (200 words)</option><option>Medium (400 words)</option><option>Long (700 words)</option><option>Detailed (1000 words)</option></select></div>
+      </div>
+      <div class="form-group"><label>Topic / Prompt</label><textarea id="wt-topic" rows="3" placeholder="Write about AI's impact on education..."></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'writer')">✦ Generate</button>
+      <div class="result-box" id="result-writer" style="min-height:120px;color:var(--text3)">Your generated content will appear here...</div>`,
+    
+    summarizer: `
+      <div class="form-group"><label>Text to Summarize</label><textarea id="sum-text" rows="6" placeholder="Paste your long text here..." oninput="updateChar('sum-text','sum-cc')"></textarea><div class="char-count" id="sum-cc">0 characters</div></div>
+      <div class="form-group"><label>Summary Detail Level</label>
+      <div class="options-grid"><div class="option-chip selected" onclick="selectOpt(this,'sum-level','brief')">Brief</div><div class="option-chip" onclick="selectOpt(this,'sum-level','moderate')">Moderate</div><div class="option-chip" onclick="selectOpt(this,'sum-level','detailed')">Detailed</div><div class="option-chip" onclick="selectOpt(this,'sum-level','bullet points')">Bullet Points</div></div>
+      <input type="hidden" id="sum-level" value="brief"></div>
+      <button class="btn-primary" onclick="runTool(this,'summarizer')">✦ Summarize</button>
+      <div class="result-box" id="result-summarizer" style="color:var(--text3)">Summary will appear here...</div>`,
+    
+    paraphrase: `
+      <div class="form-group"><label>Text to Paraphrase</label><textarea id="par-text" rows="5" placeholder="Enter text to rewrite..."></textarea></div>
+      <div class="form-group"><label>Writing Tone</label>
+      <div class="options-grid"><div class="option-chip selected" onclick="selectOpt(this,'par-tone','professional')">Professional</div><div class="option-chip" onclick="selectOpt(this,'par-tone','casual')">Casual</div><div class="option-chip" onclick="selectOpt(this,'par-tone','academic')">Academic</div><div class="option-chip" onclick="selectOpt(this,'par-tone','creative')">Creative</div><div class="option-chip" onclick="selectOpt(this,'par-tone','simple')">Simple</div><div class="option-chip" onclick="selectOpt(this,'par-tone','formal')">Formal</div></div>
+      <input type="hidden" id="par-tone" value="professional"></div>
+      <button class="btn-primary" onclick="runTool(this,'paraphrase')">✦ Rewrite</button>
+      <div class="result-box" id="result-paraphrase" style="color:var(--text3)">Rewritten text will appear here...</div>`,
+    
+    grammar: `
+      <div class="alert alert-info">✦ Checks grammar, spelling, punctuation, and style issues.</div>
+      <div class="form-group"><label>Your Text</label><textarea id="gram-text" rows="6" placeholder="Paste your text here to check for errors..."></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'grammar')">✦ Check & Fix</button>
+      <div class="result-box" id="result-grammar" style="color:var(--text3)">Corrected text and error list will appear here...</div>`,
+    
+    translator: `
+      <div class="form-group"><label>Text to Translate</label><textarea id="tr-text" rows="4" placeholder="Enter text to translate..."></textarea></div>
+      <div class="form-group"><label>Target Language</label><select id="tr-lang">
+        <option>Arabic</option><option>Urdu</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese (Simplified)</option><option>Chinese (Traditional)</option><option>Japanese</option><option>Korean</option><option>Portuguese</option><option>Russian</option><option>Italian</option><option>Dutch</option><option>Turkish</option><option>Hindi</option><option>Bengali</option><option>Persian (Farsi)</option><option>Indonesian</option><option>Malay</option><option>Thai</option><option>Vietnamese</option><option>Polish</option><option>Swedish</option><option>Norwegian</option><option>Danish</option>
+      </select></div>
+      <button class="btn-primary" onclick="runTool(this,'translator')">✦ Translate</button>
+      <div class="result-box" id="result-translator" style="color:var(--text3)">Translation will appear here...</div>`,
+    
+    codegen: `
+      <div class="form-row">
+        <div class="form-group"><label>Language</label><select id="cd-lang"><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Java</option><option>C++</option><option>C#</option><option>Go</option><option>Rust</option><option>PHP</option><option>Swift</option><option>Kotlin</option><option>Ruby</option><option>SQL</option><option>HTML/CSS</option><option>React</option><option>Vue.js</option><option>Shell/Bash</option></select></div>
+        <div class="form-group"><label>Task Type</label><select id="cd-tasktype"><option>Function</option><option>Class</option><option>API Call</option><option>Algorithm</option><option>Full Program</option></select></div>
+      </div>
+      <div class="form-group"><label>What should the code do?</label><textarea id="cd-task" rows="4" placeholder="Create a function that sorts a list of objects by date..."></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'codegen')">✦ Generate Code</button>
+      <div class="result-box" id="result-codegen" style="font-family:monospace;font-size:0.83rem;color:var(--text3)">Generated code will appear here...</div>`,
+    
+    codeexplain: `
+      <div class="form-group"><label>Paste Your Code</label><textarea id="ce-code" rows="8" placeholder="Paste any code here to get a clear explanation..." style="font-family:monospace;font-size:0.83rem;"></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'codeexplain')">✦ Explain Code</button>
+      <div class="result-box" id="result-codeexplain" style="color:var(--text3)">Code explanation will appear here...</div>`,
+    
+    seo: `
+      <div class="form-group"><label>Topic / Page Subject</label><input type="text" id="seo-topic" placeholder="Digital marketing strategies for small businesses..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Industry</label><select id="seo-ind"><option>Technology</option><option>Healthcare</option><option>Finance</option><option>Education</option><option>E-commerce</option><option>Real Estate</option><option>Travel</option><option>Food</option><option>Fashion</option><option>Other</option></select></div>
+        <div class="form-group"><label>Content Type</label><select id="seo-type"><option>Blog Post</option><option>Product Page</option><option>Landing Page</option><option>Category Page</option><option>Homepage</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="runTool(this,'seo')">✦ Generate SEO Content</button>
+      <div class="result-box" id="result-seo" style="color:var(--text3)">SEO titles, meta description, and keywords will appear here...</div>`,
+    
+    chatbot: `
+      <div id="chat-messages" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem;min-height:220px;max-height:320px;overflow-y:auto;margin-bottom:12px;">
+        <div style="text-align:center;color:var(--text3);font-size:0.82rem;padding:2rem 0;">👋 Hello! I'm your AI assistant. Ask me anything!</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end;">
+        <textarea id="chat-input" rows="2" placeholder="Type your message..." style="flex:1;resize:none;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runChatbot();}"></textarea>
+        <button class="btn-primary" onclick="runChatbot()" style="height:52px;padding:0 18px;">Send</button>
+      </div>
+      <div id="result-chatbot" style="display:none;"></div>`,
+    
+    emailwriter: `
+      <div class="form-row">
+        <div class="form-group"><label>Email Type</label><select id="em-type"><option>Professional Request</option><option>Follow-up</option><option>Introduction</option><option>Complaint</option><option>Thank You</option><option>Proposal</option><option>Apology</option><option>Inquiry</option><option>Resignation</option><option>Invitation</option></select></div>
+        <div class="form-group"><label>Tone</label><select id="em-tone"><option>Professional</option><option>Friendly</option><option>Formal</option><option>Casual</option><option>Urgent</option></select></div>
+      </div>
+      <div class="form-group"><label>Email Purpose / Key Details</label><textarea id="em-purpose" rows="4" placeholder="I need to follow up on a project proposal sent last week..."></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'emailwriter')">✦ Write Email</button>
+      <div class="result-box" id="result-emailwriter" style="color:var(--text3)">Email will appear here...</div>`,
+    
+    coverlett: `
+      <div class="form-row">
+        <div class="form-group"><label>Job Role / Title</label><input type="text" id="cl-role" placeholder="Senior Software Engineer"></div>
+        <div class="form-group"><label>Company Name</label><input type="text" id="cl-company" placeholder="Google, Microsoft, ..."></div>
+      </div>
+      <div class="form-group"><label>Your Key Skills</label><input type="text" id="cl-skills" placeholder="Python, Machine Learning, 5 years experience..."></div>
+      <div class="form-group"><label>Relevant Experience</label><textarea id="cl-exp" rows="3" placeholder="Describe your relevant background..."></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'coverlett')">✦ Generate Cover Letter</button>
+      <div class="result-box" id="result-coverlett" style="color:var(--text3)">Cover letter will appear here...</div>`,
+    
+    resume: `
+      <div class="form-row">
+        <div class="form-group"><label>Job Role / Title</label><input type="text" id="rb-role" placeholder="Product Manager"></div>
+        <div class="form-group"><label>Years of Experience</label><select id="rb-years"><option>1-2 years</option><option>3-5 years</option><option>5-7 years</option><option>8-10 years</option><option>10+ years</option></select></div>
+      </div>
+      <div class="form-group"><label>Key Achievements / Skills</label><textarea id="rb-achievements" rows="4" placeholder="Led team of 10, increased revenue by 30%, launched new product..."></textarea></div>
+      <button class="btn-primary" onclick="runTool(this,'resume')">✦ Build Bullets</button>
+      <div class="result-box" id="result-resume" style="color:var(--text3)">Resume bullet points will appear here...</div>`,
+    
+    poem: `
+      <div class="form-group"><label>Poem Topic / Theme</label><input type="text" id="po-topic" placeholder="The beauty of dawn, hope, love..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Poem Type</label><select id="po-type"><option>Sonnet</option><option>Haiku</option><option>Free Verse</option><option>Rhyming</option><option>Limerick</option><option>Ode</option><option>Ballad</option><option>Acrostic</option></select></div>
+        <div class="form-group"><label>Mood / Style</label><select id="po-style"><option>Romantic</option><option>Melancholic</option><option>Joyful</option><option>Inspirational</option><option>Humorous</option><option>Spiritual</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="runTool(this,'poem')">✦ Write Poem</button>
+      <div class="result-box" id="result-poem" style="color:var(--text3);font-style:italic;">Your poem will appear here...</div>`,
+    
+    story: `
+      <div class="form-group"><label>Story Prompt / Idea</label><textarea id="st-prompt" rows="3" placeholder="A detective in 2150 discovers time travel is possible..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Genre</label><select id="st-genre"><option>Science Fiction</option><option>Fantasy</option><option>Mystery</option><option>Romance</option><option>Horror</option><option>Adventure</option><option>Drama</option><option>Comedy</option><option>Thriller</option></select></div>
+        <div class="form-group"><label>Length</label><select id="st-length"><option>Flash (200 words)</option><option>Short (400 words)</option><option>Medium (600 words)</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="runTool(this,'story')">✦ Generate Story</button>
+      <div class="result-box" id="result-story" style="color:var(--text3)">Your story will appear here...</div>`,
+    
+    sloganmaker: `
+      <div class="form-group"><label>Brand / Product Name</label><input type="text" id="sl-brand" placeholder="TechNova, GreenLeaf..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Industry</label><select id="sl-industry"><option>Technology</option><option>Food & Beverage</option><option>Fashion</option><option>Healthcare</option><option>Education</option><option>Finance</option><option>Sports</option><option>Beauty</option><option>Travel</option><option>Other</option></select></div>
+        <div class="form-group"><label>Target Audience</label><input type="text" id="sl-audience" placeholder="Young professionals, families..."></div>
+      </div>
+      <button class="btn-primary" onclick="runTool(this,'sloganmaker')">✦ Generate Slogans</button>
+      <div class="result-box" id="result-sloganmaker" style="color:var(--text3)">Slogans will appear here...</div>`,
+    
+    adcopy: `
+      <div class="form-row">
+        <div class="form-group"><label>Ad Platform</label><select id="ad-platform"><option>Facebook / Instagram</option><option>Google Search</option><option>LinkedIn</option><option>Twitter/X</option><option>TikTok</option><option>YouTube</option></select></div>
+        <div class="form-group"><label>Campaign Goal</label><select id="ad-goal"><option>Sales / Conversions</option><option>Brand Awareness</option><option>Lead Generation</option><option>App Downloads</option><option>Website Traffic</option></select></div>
+      </div>
+      <div class="form-group"><label>Product / Service</label><input type="text" id="ad-product" placeholder="Online coding course, fitness app..."></div>
+      <div class="form-group"><label>Target Audience</label><input type="text" id="ad-audience" placeholder="25-45 year old professionals..."></div>
+      <button class="btn-primary" onclick="runTool(this,'adcopy')">✦ Write Ad Copy</button>
+      <div class="result-box" id="result-adcopy" style="color:var(--text3)">Ad copy will appear here...</div>`,
+    
+    productdesc: `
+      <div class="form-group"><label>Product Name</label><input type="text" id="pd-product" placeholder="Wireless noise-cancelling headphones..."></div>
+      <div class="form-group"><label>Key Features</label><textarea id="pd-features" rows="3" placeholder="40hr battery, Bluetooth 5.0, foldable design..."></textarea></div>
+      <div class="form-group"><label>Target Customer</label><input type="text" id="pd-target" placeholder="Professionals, commuters, music lovers..."></div>
+      <button class="btn-primary" onclick="runTool(this,'productdesc')">✦ Write Description</button>
+      <div class="result-box" id="result-productdesc" style="color:var(--text3)">Product description will appear here...</div>`,
+    
+    explain: `
+      <div class="form-group"><label>Concept to Explain</label><input type="text" id="ex-concept" placeholder="Quantum entanglement, blockchain, neural networks..."></div>
+      <div class="form-group"><label>Audience Knowledge Level</label>
+      <div class="options-grid"><div class="option-chip selected" onclick="selectOpt(this,'ex-level','complete beginner')">Beginner</div><div class="option-chip" onclick="selectOpt(this,'ex-level','intermediate')">Intermediate</div><div class="option-chip" onclick="selectOpt(this,'ex-level','advanced')">Advanced</div><div class="option-chip" onclick="selectOpt(this,'ex-level','child (age 10)')">Child</div></div>
+      <input type="hidden" id="ex-level" value="complete beginner"></div>
+      <button class="btn-primary" onclick="runTool(this,'explain')">✦ Explain</button>
+      <div class="result-box" id="result-explain" style="color:var(--text3)">Explanation will appear here...</div>`,
+    
+    quiz: `
+      <div class="form-group"><label>Quiz Topic</label><input type="text" id="qz-topic" placeholder="World History, Python Programming, Biology..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Question Type</label><select id="qz-type"><option>Multiple Choice</option><option>True/False</option><option>Fill in the Blank</option><option>Short Answer</option><option>Mixed</option></select></div>
+        <div class="form-group"><label>Number of Questions</label><select id="qz-count"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="runTool(this,'quiz')">✦ Generate Quiz</button>
+      <div class="result-box" id="result-quiz" style="color:var(--text3)">Quiz questions will appear here...</div>`,
+    
+    hashtag: `
+      <div class="form-row">
+        <div class="form-group"><label>Niche / Category</label><select id="ht-niche"><option>Lifestyle</option><option>Travel</option><option>Food</option><option>Fashion</option><option>Fitness</option><option>Business</option><option>Technology</option><option>Photography</option><option>Art</option><option>Music</option><option>Education</option></select></div>
+        <div class="form-group"><label>Post Topic</label><input type="text" id="ht-topic" placeholder="Sunset beach, morning coffee..."></div>
+      </div>
+      <button class="btn-primary" onclick="runTool(this,'hashtag')">✦ Generate Hashtags</button>
+      <div class="result-box" id="result-hashtag" style="color:var(--text3)">Hashtags will appear here...</div>`,
+    
+    captions: `
+      <div class="form-row">
+        <div class="form-group"><label>Platform</label><select id="cap-platform"><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>Twitter/X</option><option>TikTok</option></select></div>
+        <div class="form-group"><label>Caption Tone</label><select id="cap-tone"><option>Engaging</option><option>Inspirational</option><option>Humorous</option><option>Professional</option><option>Storytelling</option></select></div>
+      </div>
+      <div class="form-group"><label>Post Topic / What's in the image?</label><input type="text" id="cap-topic" placeholder="My morning workout routine at the gym..."></div>
+      <button class="btn-primary" onclick="runTool(this,'captions')">✦ Write Captions</button>
+      <div class="result-box" id="result-captions" style="color:var(--text3)">Captions will appear here...</div>`,
+    
+    bio: `
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" id="bio-name" placeholder="John Smith"></div>
+        <div class="form-group"><label>Job Title / Role</label><input type="text" id="bio-role" placeholder="Software Engineer"></div>
+      </div>
+      <div class="form-group"><label>Company / Organization</label><input type="text" id="bio-company" placeholder="Google, Freelance, etc."></div>
+      <div class="form-group"><label>Key Highlights / Achievements</label><textarea id="bio-highlights" rows="3" placeholder="10 years experience, founded startup, speaks 3 languages..."></textarea></div>
+      <div class="form-group"><label>Bio Length</label>
+      <div class="options-grid"><div class="option-chip selected" onclick="selectOpt(this,'bio-len','Twitter (160 chars)')">Twitter</div><div class="option-chip" onclick="selectOpt(this,'bio-len','Instagram (150 chars)')">Instagram</div><div class="option-chip" onclick="selectOpt(this,'bio-len','LinkedIn (300 words)')">LinkedIn</div><div class="option-chip" onclick="selectOpt(this,'bio-len','Full professional (500 words)')">Full Bio</div></div>
+      <input type="hidden" id="bio-len" value="Twitter (160 chars)"></div>
+      <button class="btn-primary" onclick="runTool(this,'bio')">✦ Generate Bio</button>
+      <div class="result-box" id="result-bio" style="color:var(--text3)">Your bio will appear here...</div>`,
+  };
+  return html[id] || `<p style="color:var(--text2)">Tool interface loading...</p>`;
+}
+
+function selectOpt(el, hiddenId, val) {
+  el.closest('.options-grid').querySelectorAll('.option-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById(hiddenId).value = val;
+}
+
+function updateChar(textId, countId) {
+  const el=document.getElementById(textId), cl=document.getElementById(countId);
+  if(el&&cl) cl.textContent=el.value.length+' characters';
+}
+
+function copyText(id) {
+  const r=document.getElementById('result-'+id);
+  const text=r.innerText.replace('Copy','').trim();
+  navigator.clipboard.writeText(text).then(()=>showToast('Copied to clipboard!')).catch(()=>showToast('Copy failed'));
+}
+
+function showToast(msg) {
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2500);
+}
+
+function saveHistory(id,text) {
+  let h=JSON.parse(localStorage.getItem('ai_history')||'[]');
+  h.unshift({id,text,time:new Date().toLocaleTimeString()});
+  h=h.slice(0,50);
+  localStorage.setItem('ai_history',JSON.stringify(h));
+}
+
+const chatMessages = [];
+function getChatHistory() { return chatMessages.slice(-6).map(m=>`${m.role}: ${m.text}`).join('\n'); }
+function addChatMsg(role, text) {
+  chatMessages.push({role,text});
+  const box=document.getElementById('chat-messages');
+  const color=role==='user'?'var(--primary)':'var(--secondary)';
+  const align=role==='user'?'flex-end':'flex-start';
+  const bg=role==='user'?'rgba(99,102,241,0.15)':'var(--card2)';
+  box.innerHTML+=`<div style="display:flex;justify-content:${align};margin-bottom:8px;"><div style="background:${bg};border:1px solid var(--border);border-radius:10px;padding:8px 12px;max-width:80%;font-size:0.85rem;line-height:1.5;">${text.replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div></div>`;
+  box.scrollTop=box.scrollHeight;
+}
+
+async function runChatbot() {
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim(); if(!msg) return;
+  inp.value=''; inp.disabled=true;
+  addChatMsg('user', msg);
+  const typingId='typing-'+Date.now();
+  const box=document.getElementById('chat-messages');
+  box.innerHTML+=`<div id="${typingId}" style="display:flex;margin-bottom:8px;"><div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:0.85rem;color:var(--text3);">✦ Thinking<span class="loading-dots"></span></div></div>`;
+  box.scrollTop=box.scrollHeight;
+  try {
+    const history=chatMessages.slice(-8).map(m=>`${m.role}: ${m.text}`).join('\n');
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:'You are a helpful, friendly, and knowledgeable AI assistant. Give clear, concise, and helpful responses. Previous conversation:\n'+history,messages:[{role:'user',content:msg}]})});
+    const d=await r.json();
+    document.getElementById(typingId)?.remove();
+    addChatMsg('ai', d.content[0].text);
+  } catch(e) {
+    document.getElementById(typingId)?.remove();
+    addChatMsg('ai','Sorry, I encountered an error. Please try again.');
+  }
+  inp.disabled=false; inp.focus();
+}
+
+// INIT
+renderCats();
+renderTools(TOOLS);
+document.getElementById('toolCount').textContent=TOOLS.length+' tools';
+</script>
+</body>
+</html>
